@@ -54,6 +54,11 @@ jobs:
       - name: Build frontend
         run: npm run build
 
+      # Run the CLI's Rust/JavaScript compatibility checks before merge.
+      # The main-only job below still creates the signed bundle.
+      - name: Build Tauri app without packaging
+        run: npm run tauri -- build --ci --debug --no-bundle -- --locked
+
   tauri-build:
     name: Tauri build
     runs-on: macos-latest
